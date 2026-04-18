@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Test - Student Payment System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .test-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .test-result {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .test-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .test-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .test-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .status-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .status-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .status-value {
+            font-size: 1.2rem;
+            color: #667eea;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Database Configuration Test</h1>
+            <p>Student Payment Management System - Database Status Check</p>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="section-title">Database Configuration Status</h2>
+            
+            <div class="test-result test-warning">
+                <strong>PHP Not Installed:</strong> PHP is not available on this system. The database.php file requires PHP to run properly.
+            </div>
+            
+            <div class="status-grid">
+                <div class="status-card">
+                    <div class="status-title">Database Host</div>
+                    <div class="status-value">localhost</div>
+                </div>
+                
+                <div class="status-card">
+                    <div class="status-title">Database Name</div>
+                    <div class="status-value">student_payment_system</div>
+                </div>
+                
+                <div class="status-card">
+                    <div class="status-title">Username</div>
+                    <div class="status-value">root</div>
+                </div>
+                
+                <div class="status-card">
+                    <div class="status-title">Password</div>
+                    <div class="status-value">(empty)</div>
+                </div>
+                
+                <div class="status-card">
+                    <div class="status-title">School System</div>
+                    <div class="status-value">S1-S6_L3-L5</div>
+                </div>
+                
+                <div class="status-card">
+                    <div class="status-title">Connection Status</div>
+                    <div class="status-value">Cannot Test (No PHP)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="section-title">Database Configuration Code</h2>
+            
+            <div class="code-block">
+<?php
+/**
+ * Database Configuration
+ * Student Payment Management System
+ */
+
+class Database {
+    private $host = 'localhost';
+    private $db_name = 'student_payment_system';
+    private $username = 'root';
+    private $password = '';
+    private $conn;
+    
+    // School system configuration
+    private $school_system = 'S1-S6_L3-L5';
+    
+    public function __construct() {
+        $this->school_system = 'S1-S6_L3-L5';
+    }
+    
+    public function getConnection() {
+        $this->conn = null;
+        
+        try {
+            $this->conn = new PDO('mysql:host=' . $this->host . ';dbname=' . $this->db_name, $this->username, $this->password);
+            $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        } catch(PDOException $exception) {
+            echo "Connection error: " . $exception->getMessage();
+        }
+        
+        return $this->conn;
+    }
+    
+    public function query($sql) {
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
+    public function insert($table, $data) {
+        try {
+            $columns = implode(',', array_keys($data));
+            $placeholders = ':' . implode(', :', array_keys($data));
+            
+            $sql = "INSERT INTO $table ($columns) VALUES ($placeholders)";
+            $stmt = $this->conn->prepare($sql);
+            
+            foreach ($data as $key => $value) {
+                $stmt->bindValue(":$key", $value);
+            }
+            
+            return $stmt->execute();
+        } catch(PDOException $exception) {
+            echo "Insert error: " . $exception->getMessage();
+            return false;
+        }
+    }
+    
+    public function getLastInsertId() {
+        return $this->conn->lastInsertId();
+    }
+}
+
+// Create database instance
+$database = new Database();
+$conn = $database->getConnection();
+?>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="section-title">Database Schema</h2>
+            
+            <div class="code-block">
+-- Student Payment Management System Database Schema
+-- S1-S6_L3-L5 School System Configuration
+
+CREATE DATABASE IF NOT EXISTS student_payment_system;
+USE student_payment_management_system;
+
+-- Students table for S1-S6_L3-L5 system
+CREATE TABLE IF NOT EXISTS students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reg_number VARCHAR(50) UNIQUE NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    class VARCHAR(50) NOT NULL,
+    section ENUM('S1', 'S2', 'S3', 'S4', 'S5', 'L6') NOT NULL,
+    father_name VARCHAR(100) NOT NULL,
+    mother_name VARCHAR(100) NOT NULL,
+    parent_phone_number VARCHAR(20) NOT NULL,
+    status ENUM('active', 'inactive', 'graduated', 'transferred', 'suspended') DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Payments table
+CREATE TABLE IF NOT EXISTS payments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    payment_type ENUM('tuition', 'activity_fee', 'materials', 'transportation', 'uniform', 'late_fee', 'other') DEFAULT 'tuition',
+    receipt_number VARCHAR(50) UNIQUE NOT NULL,
+    status ENUM('pending', 'completed', 'failed') DEFAULT 'completed',
+    payment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    notes TEXT,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="section-title">How to Test Database Connection</h2>
+            
+            <div class="test-result test-warning">
+                <strong>To test the database connection, you need:</strong>
+            </div>
+            
+            <ol style="margin: 20px; line-height: 1.8;">
+                <li><strong>Install PHP:</strong> Download and install PHP from <a href="https://www.php.net/" target="_blank">php.net</a></li>
+                <li><strong>Install MySQL:</strong> Install MySQL server on your system</li>
+                <li><strong>Start MySQL:</strong> Ensure MySQL service is running</li>
+                <li><strong>Create Database:</strong> Create the 'student_payment_system' database</li>
+                <li><strong>Run Test:</strong> Use command: <code>php config/database.php</code></li>
+            </ol>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <a href="NO_PHP_NEEDED.html" class="btn">Back to Working System</a>
+                <a href="index.html" class="btn">Main Launcher</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Database Test Page Loaded');
+            console.log('Database Configuration Status: Ready for PHP');
+        });
+    </script>
+</body>
+</html>

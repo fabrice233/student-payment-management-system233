@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Student Payment System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .test-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .test-result {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .test-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .test-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .test-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            overflow-x: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .endpoint-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .endpoint-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .endpoint-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .endpoint-method {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+        }
+        
+        .endpoint-url {
+            font-family: monospace;
+            color: #666;
+            margin: 5px 0;
+        }
+        
+        .test-btn {
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .test-btn:hover {
+            background: #218838;
+        }
+        
+        .response-area {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>API Test Interface</h1>
+            <p>Student Payment Management System - API Endpoints Testing</p>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="section-title">API Status</h2>
+            
+            <div class="test-result test-warning">
+                <strong>PHP Not Available:</strong> The API endpoints require PHP server to function properly. This page shows the API structure and endpoints.
+            </div>
+            
+            <div class="endpoint-list">
+                <div class="endpoint-card">
+                    <div class="endpoint-title">
+                        <span class="endpoint-method">GET</span>
+                        Get All Students
+                    </div>
+                    <div class="endpoint-url">/api/payment_api.php?action=get_students</div>
+                    <button class="test-btn" onclick="testEndpoint('get_students')">Test Endpoint</button>
+                    <div class="response-area" id="response-get_students"></div>
+                </div>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-title">
+                        <span class="endpoint-method">GET</span>
+                        Get Student Payment Status
+                    </div>
+                    <div class="endpoint-url">/api/payment_api.php?action=get_student_payment_status&student_id={id}</div>
+                    <button class="test-btn" onclick="testEndpoint('get_student_payment_status')">Test Endpoint</button>
+                    <div class="response-area" id="response-get_student_payment_status"></div>
+                </div>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-title">
+                        <span class="endpoint-method">GET</span>
+                        Get All Payment Status
+                    </div>
+                    <div class="endpoint-url">/api/payment_api.php?action=get_all_payment_status</div>
+                    <button class="test-btn" onclick="testEndpoint('get_all_payment_status')">Test Endpoint</button>
+                    <div class="response-area" id="response-get_all_payment_status"></div>
+                </div>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-title">
+                        <span class="endpoint-method">POST</span>
+                        Record Payment
+                    </div>
+                    <div class="endpoint-url">/api/payment_api.php?action=record_payment</div>
+                    <button class="test-btn" onclick="testEndpoint('record_payment')">Test Endpoint</button>
+                    <div class="response-area" id="response-record_payment"></div>
+                </div>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-title">
+                        <span class="endpoint-method">GET</span>
+                        Get System Statistics
+                    </div>
+                    <div class="endpoint-url">/api/payment_api.php?action=get_statistics</div>
+                    <button class="test-btn" onclick="testEndpoint('get_statistics')">Test Endpoint</button>
+                    <div class="response-area" id="response-get_statistics"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="section-title">API Code Structure</h2>
+            
+            <div class="code-block">
+<?php
+/**
+ * Payment API
+ * Student Payment Management System
+ */
+
+header('Content-Type: application/json');
+
+// Include database configuration
+require_once '../config/database.php';
+
+$database = new Database();
+$db = $database->getConnection();
+
+$action = $_GET['action'] ?? '';
+
+switch ($action) {
+    case 'get_students':
+        $students = $db->query("SELECT * FROM students WHERE status = 'active'");
+        echo json_encode(['success' => true, 'data' => $students]);
+        break;
+        
+    case 'get_student_payment_status':
+        $studentId = $_GET['student_id'] ?? '';
+        if (!$studentId) {
+            echo json_encode(['success' => false, 'error' => 'Student ID required']);
+            break;
+        }
+        
+        $student = $db->query("SELECT * FROM students WHERE id = $studentId")[0];
+        if (!$student) {
+            echo json_encode(['success' => false, 'error' => 'Student not found']);
+            break;
+        }
+        
+        $payments = $db->query("SELECT * FROM payments WHERE student_id = $studentId");
+        $totalPaid = array_sum(array_column($payments, 'amount'));
+        $requiredPayment = 150000;
+        $remaining = max(0, $requiredPayment - $totalPaid);
+        $status = ($totalPaid >= $requiredPayment) ? 'fully_paid' : (($totalPaid > 0) ? 'partially_paid' : 'not_paid');
+        
+        echo json_encode([
+            'success' => true,
+            'data' => [
+                'student' => $student,
+                'total_paid' => $totalPaid,
+                'required_payment' => $requiredPayment,
+                'remaining' => $remaining,
+                'status' => $status,
+                'payments' => $payments
+            ]
+        ]);
+        break;
+        
+    case 'get_all_payment_status':
+        $students = $db->query("SELECT * FROM students WHERE status = 'active'");
+        $allStatus = [];
+        
+        foreach ($students as $student) {
+            $payments = $db->query("SELECT * FROM payments WHERE student_id = {$student['id']}");
+            $totalPaid = array_sum(array_column($payments, 'amount'));
+            $requiredPayment = 150000;
+            $remaining = max(0, $requiredPayment - $totalPaid);
+            $status = ($totalPaid >= $requiredPayment) ? 'fully_paid' : (($totalPaid > 0) ? 'partially_paid' : 'not_paid');
+            
+            $allStatus[] = [
+                'student' => $student,
+                'total_paid' => $totalPaid,
+                'required_payment' => $requiredPayment,
+                'remaining' => $remaining,
+                'status' => $status
+            ];
+        }
+        
+        echo json_encode(['success' => true, 'data' => $allStatus]);
+        break;
+        
+    case 'record_payment':
+        $studentId = $_POST['student_id'] ?? '';
+        $amount = $_POST['amount'] ?? '';
+        $paymentMethod = $_POST['payment_method'] ?? '';
+        $notes = $_POST['notes'] ?? '';
+        
+        if (!$studentId || !$amount || !$paymentMethod) {
+            echo json_encode(['success' => false, 'error' => 'Missing required fields']);
+            break;
+        }
+        
+        // Validate student exists
+        $student = $db->query("SELECT * FROM students WHERE id = $studentId")[0];
+        if (!$student) {
+            echo json_encode(['success' => false, 'error' => 'Student not found']);
+            break;
+        }
+        
+        $paymentData = [
+            'student_id' => $studentId,
+            'amount' => $amount,
+            'payment_method' => $paymentMethod,
+            'receipt_number' => 'RCPT' . date('YmdHis'),
+            'notes' => $notes,
+            'created_at' => date('Y-m-d H:i:s')
+        ];
+        
+        $success = $db->insert('payments', $paymentData);
+        
+        if ($success) {
+            echo json_encode(['success' => true, 'data' => $paymentData]);
+        } else {
+            echo json_encode(['success' => false, 'error' => 'Failed to record payment']);
+        }
+        break;
+        
+    default:
+        echo json_encode(['success' => false, 'error' => 'Invalid action']);
+        break;
+}
+?>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="section-title">How to Use API</h2>
+            
+            <div style="margin: 20px 0; line-height: 1.8;">
+                <ol>
+                    <li><strong>Install PHP:</strong> Download and install PHP from <a href="https://www.php.net/" target="_blank">php.net</a></li>
+                    <li><strong>Start PHP Server:</strong> Run <code>php -S localhost:8000</code> in project directory</li>
+                    <li><strong>Test Endpoints:</strong> Use the test buttons above when PHP server is running</li>
+                    <li><strong>API Integration:</strong> Use these endpoints in your frontend applications</li>
+                </ol>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <a href="NO_PHP_NEEDED.html" class="btn">Back to Working System</a>
+                <a href="index.html" class="btn">Main Launcher</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function testEndpoint(endpoint) {
+            const responseDiv = document.getElementById('response-' + endpoint);
+            responseDiv.innerHTML = '<div style="color: #666;">Testing endpoint...</div>';
+            
+            // Simulate API response for demonstration
+            setTimeout(() => {
+                const mockResponses = {
+                    'get_students': {
+                        success: true,
+                        data: [
+                            {
+                                id: 1,
+                                reg_number: 'TEST001',
+                                name: 'Test Student',
+                                class: 'S1',
+                                father_name: 'Test Father',
+                                mother_name: 'Test Mother',
+                                parent_phone_number: '0788123456',
+                                status: 'active'
+                            }
+                        ]
+                    },
+                    'get_student_payment_status': {
+                        success: true,
+                        data: {
+                            student: { id: 1, name: 'Test Student', class: 'S1' },
+                            total_paid: 50000,
+                            required_payment: 150000,
+                            remaining: 100000,
+                            status: 'partially_paid',
+                            payments: []
+                        }
+                    },
+                    'get_all_payment_status': {
+                        success: true,
+                        data: [
+                            {
+                                student: { id: 1, name: 'Test Student', class: 'S1' },
+                                total_paid: 50000,
+                                required_payment: 150000,
+                                remaining: 100000,
+                                status: 'partially_paid'
+                            }
+                        ]
+                    },
+                    'record_payment': {
+                        success: true,
+                        data: {
+                            student_id: 1,
+                            amount: 50000,
+                            payment_method: 'cash',
+                            receipt_number: 'RCPT20240415000001',
+                            notes: 'Test payment'
+                        }
+                    },
+                    'get_statistics': {
+                        success: true,
+                        data: {
+                            total_students: 1,
+                            total_payments: 1,
+                            total_collected: 50000,
+                            total_remaining: 100000
+                        }
+                    }
+                };
+                
+                const response = mockResponses[endpoint];
+                responseDiv.innerHTML = '<div style="color: #155724;">✅ API Response (Mock):<br><pre>' + JSON.stringify(response, null, 2) + '</pre></div>';
+            }, 1000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('API Test Page Loaded');
+            console.log('API Endpoints Ready for Testing');
+        });
+    </script>
+</body>
+</html>

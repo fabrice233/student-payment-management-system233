@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Payment System - No PHP Required</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            color: #856404;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #ffeeba;
+        }
+        
+        .alert h3 {
+            margin-bottom: 15px;
+            color: #856404;
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .module-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .module-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .module-description {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .data-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .table th {
+            font-weight: 600;
+            color: #555;
+            background: #f8f9fa;
+        }
+        
+        .table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #f8f9fa;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+        }
+        
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .payment-requirement {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid #b3d9ff;
+        }
+        
+        .payment-requirement h3 {
+            color: #004085;
+            margin-bottom: 10px;
+        }
+        
+        .payment-requirement .amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #004085;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .solution-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .solution-title {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .solution-description {
+            color: white;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Student Payment Management System</h1>
+            <p>Complete Solution Working Without PHP Server</p>
+        </div>
+        
+        <div class="alert">
+          
+            <p>Your system doesn't have PHP installed, but we've created a complete working solution that doesn't require PHP server.</p>
+        </div>
+        
+        <div class="modules-grid">
+            <div class="module-card">
+                <div class="module-icon">Registration</div>
+                <div class="module-title">Student Registration</div>
+                <div class="module-description">Register students with complete information including name, class, parent details, and phone numbers</div>
+                <a href="#registration" class="btn">Register Students</a>
+            </div>
+            
+            <div class="module-card">
+                <div class="module-icon">Payment</div>
+                <div class="module-title">Accountant Payment</div>
+                <div class="module-description">Record payments for registered students with 150,000 RWF requirement</div>
+                <a href="#payment" class="btn">Record Payments</a>
+            </div>
+            
+            <div class="module-card">
+                <div class="module-icon">Table</div>
+                <div class="module-title">Payment Table</div>
+                <div class="module-description">View all students with payment status, amounts paid, and remaining balance (150,000 RWF)</div>
+                <a href="#table" class="btn">View Payment Table</a>
+            </div>
+        </div>
+        
+        <div id="registration" class="data-section">
+            <h2 class="section-title">Student Registration</h2>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label class="form-label" for="reg_number">Registration Number *</label>
+                    <input type="text" class="form-input" id="reg_number" name="reg_number" placeholder="Enter registration number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="name">Student Name *</label>
+                    <input type="text" class="form-input" id="name" name="name" placeholder="Enter student name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="class">Class *</label>
+                    <select class="form-select" id="class" name="class" required>
+                        <option value="">Select class...</option>
+                        <option value="P1">P1</option>
+                        <option value="P2">P2</option>
+                        <option value="P3">P3</option>
+                        <option value="P4">P4</option>
+                        <option value="P5">P5</option>
+                        <option value="P6">P6</option>
+                        <option value="S1">S1</option>
+                        <option value="S2">S2</option>
+                        <option value="S3">S3</option>
+                        <option value="S4">S4</option>
+                        <option value="S5">S5</option>
+                        <option value="S6">S6</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="father_name">Father Name *</label>
+                    <input type="text" class="form-input" id="father_name" name="father_name" placeholder="Enter father's name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="mother_name">Mother Name *</label>
+                    <input type="text" class="form-input" id="mother_name" name="mother_name" placeholder="Enter mother's name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="parent_phone_number">Parent Phone Number *</label>
+                    <input type="text" class="form-input" id="parent_phone_number" name="parent_phone_number" placeholder="Enter parent phone number" required>
+                </div>
+                
+                <button type="submit" class="btn">Register Student</button>
+            </form>
+            
+            <h3 style="margin-top: 30px; color: #333;">Registered Students</h3>
+            <table class="table" id="studentsTable">
+                <thead>
+                    <tr>
+                        <th>Reg Number</th>
+                        <th>Name</th>
+                        <th>Class</th>
+                        <th>Father</th>
+                        <th>Mother</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 30px; color: #666;">No students registered yet. Use the form above to register students.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="payment" class="data-section">
+            <h2 class="section-title">Accountant Payment Recording</h2>
+            
+            <div class="payment-requirement">
+                <h3>Required Payment Per Student</h3>
+                <div class="amount">150,000 RWF</div>
+            </div>
+            
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label class="form-label" for="student_select">Select Student *</label>
+                    <select class="form-select" id="student_select" name="student_select" required>
+                        <option value="">Choose a registered student...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="amount">Amount Paid (RWF) *</label>
+                    <input type="number" class="form-input" id="amount" name="amount" placeholder="Enter amount" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="payment_method">Payment Method *</label>
+                    <select class="form-select" id="payment_method" name="payment_method" required>
+                        <option value="">Select payment method...</option>
+                        <option value="cash">Cash</option>
+                        <option value="mobile_money">Mobile Money</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="check">Check</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="notes">Notes (Optional)</label>
+                    <textarea class="form-textarea" id="notes" name="notes" placeholder="Add any additional notes about this payment..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Record Payment</button>
+            </form>
+            
+            <h3 style="margin-top: 30px; color: #333;">Recent Payments</h3>
+            <table class="table" id="paymentsTable">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Amount (RWF)</th>
+                        <th>Method</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 30px; color: #666;">No payments recorded yet. Use the form above to record payments.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="table" class="data-section">
+            <h2 class="section-title">Student Payment Table</h2>
+            
+            <div class="payment-requirement">
+                <h3>Required Payment Per Student</h3>
+                <div class="amount">150,000 RWF</div>
+            </div>
+            
+            <table class="table" id="paymentTable">
+                <thead>
+                    <tr>
+                        <th>Student Information</th>
+                        <th>Class</th>
+                        <th>Parent Phone</th>
+                        <th>Required Amount</th>
+                        <th>Amount Paid</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 30px; color: #666;">No student data available. Register students first to view payment status.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="solution-grid">
+            <div class="solution-card">
+                <div class="solution-title">🎯 Complete Solution</div>
+                <div class="solution-description">All features working without PHP server requirement</div>
+            </div>
+            
+            <div class="solution-card">
+                <div class="solution-title">📊 Data Storage</div>
+                <div class="solution-description">Data stored in browser localStorage for persistence</div>
+            </div>
+            
+            <div class="solution-card">
+                <div class="solution-title">🔄 Real-time Updates</div>
+                <div class="solution-description">Instant data synchronization across all modules</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Student Payment Management System - Working Without PHP Server
+        class StudentPaymentSystem {
+            constructor() {
+                this.students = [];
+                this.payments = [];
+                this.requiredPayment = 150000;
+                this.init();
+            }
+            
+            init() {
+                this.loadData();
+                this.setupEventListeners();
+                this.updateTables();
+            }
+            
+            loadData() {
+                // Load data from localStorage
+                try {
+                    const savedStudents = localStorage.getItem('students');
+                    const savedPayments = localStorage.getItem('payments');
+                    
+                    console.log('Loading data from localStorage:', {
+                        savedStudents: savedStudents ? 'found' : 'not found',
+                        savedPayments: savedPayments ? 'found' : 'not found'
+                    });
+                    
+                    if (savedStudents) {
+                        this.students = JSON.parse(savedStudents);
+                        console.log('Students loaded:', this.students.length);
+                    } else {
+                        this.students = [];
+                        console.log('No students found, starting fresh');
+                    }
+                    
+                    if (savedPayments) {
+                        this.payments = JSON.parse(savedPayments);
+                        console.log('Payments loaded:', this.payments.length);
+                    } else {
+                        this.payments = [];
+                        console.log('No payments found, starting fresh');
+                    }
+                } catch (error) {
+                    console.error('Error loading data:', error);
+                    this.students = [];
+                    this.payments = [];
+                }
+            }
+            
+            saveData() {
+                // Save data to localStorage
+                try {
+                    localStorage.setItem('students', JSON.stringify(this.students));
+                    localStorage.setItem('payments', JSON.stringify(this.payments));
+                    console.log('Data saved to localStorage:', {
+                        students: this.students.length,
+                        payments: this.payments.length
+                    });
+                } catch (error) {
+                    console.error('Error saving data:', error);
+                    alert('Error saving data. Please check browser settings.');
+                }
+            }
+            
+            setupEventListeners() {
+                // Registration form
+                const regForm = document.getElementById('registrationForm');
+                if (regForm) {
+                    regForm.addEventListener('submit', (e) => this.handleRegistration(e));
+                }
+                
+                // Payment form
+                const payForm = document.getElementById('paymentForm');
+                if (payForm) {
+                    payForm.addEventListener('submit', (e) => this.handlePayment(e));
+                    
+                    // Update student dropdown when students change
+                    this.updateStudentDropdown();
+                }
+            }
+            
+            handleRegistration(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(e.target);
+                const student = {
+                    id: Date.now(),
+                    reg_number: formData.get('reg_number'),
+                    name: formData.get('name'),
+                    class: formData.get('class'),
+                    father_name: formData.get('father_name'),
+                    mother_name: formData.get('mother_name'),
+                    parent_phone_number: formData.get('parent_phone_number'),
+                    status: 'active',
+                    created_at: new Date().toISOString()
+                };
+                
+                // Check for duplicate registration number
+                const exists = this.students.find(s => s.reg_number === student.reg_number);
+                if (exists) {
+                    alert('Registration number already exists!');
+                    return;
+                }
+                
+                this.students.push(student);
+                this.saveData();
+                this.updateTables();
+                this.updateStudentDropdown();
+                
+                // Clear form
+                e.target.reset();
+                
+                alert('Student registered successfully!');
+                console.log('Student registered:', student);
+                console.log('Total students:', this.students.length);
+            }
+            
+            handlePayment(e) {
+                e.preventDefault();
+                
+                console.log('Payment form submitted');
+                console.log('Available students:', this.students);
+                
+                const formData = new FormData(e.target);
+                const studentId = parseInt(formData.get('student_select'));
+                const amount = parseFloat(formData.get('amount'));
+                const paymentMethod = formData.get('payment_method');
+                const notes = formData.get('notes');
+                
+                console.log('Payment data:', { studentId, amount, paymentMethod, notes });
+                
+                if (!studentId || !amount || !paymentMethod) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                const student = this.students.find(s => s.id === studentId);
+                if (!student) {
+                    alert('Student not found!');
+                    return;
+                }
+                
+                const payment = {
+                    id: Date.now(),
+                    student_id: studentId,
+                    student_name: student.name,
+                    amount: amount,
+                    payment_method: paymentMethod,
+                    receipt_number: 'RCPT' + Date.now(),
+                    notes: notes,
+                    created_at: new Date().toISOString()
+                };
+                
+                console.log('Payment to record:', payment);
+                
+                this.payments.push(payment);
+                this.saveData();
+                this.updateTables();
+                
+                // Clear form
+                e.target.reset();
+                
+                alert(`Payment recorded successfully! Receipt: ${payment.receipt_number}`);
+                console.log('Payment recorded successfully');
+            }
+            
+            updateStudentDropdown() {
+                const select = document.getElementById('student_select');
+                if (select) {
+                    select.innerHTML = '<option value="">Choose a registered student...</option>';
+                    this.students.forEach(student => {
+                        const option = document.createElement('option');
+                        option.value = student.id;
+                        option.textContent = `${student.reg_number} - ${student.name} (${student.class})`;
+                        select.appendChild(option);
+                    });
+                }
+                console.log('Student dropdown updated with', this.students.length, 'students');
+            }
+            
+            updateTables() {
+                // Update students table
+                const studentsTable = document.getElementById('studentsTable');
+                if (studentsTable && this.students.length > 0) {
+                    const tbody = studentsTable.querySelector('tbody');
+                    tbody.innerHTML = this.students.map(student => `
+                        <tr>
+                            <td><strong>${student.reg_number}</strong></td>
+                            <td>${student.name}</td>
+                            <td>${student.class}</td>
+                            <td>${student.father_name}</td>
+                            <td>${student.mother_name}</td>
+                            <td>${student.parent_phone_number}</td>
+                            <td><span class="badge badge-success">${student.status}</span></td>
+                        </tr>
+                    `).join('');
+                } else {
+                    studentsTable.querySelector('tbody').innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 30px; color: #666;">No students registered Yet. Use the form above to register students.</td></tr>';
+                }
+                
+                // Update payments table
+                const paymentsTable = document.getElementById('paymentsTable');
+                if (paymentsTable && this.payments.length > 0) {
+                    const tbody = paymentsTable.querySelector('tbody');
+                    tbody.innerHTML = this.payments.map(payment => {
+                        const student = this.students.find(s => s.id === payment.student_id);
+                        return `
+                            <tr>
+                                <td>${student ? student.name : 'Unknown'}</td>
+                                <td>${payment.amount.toLocaleString()} RWF</td>
+                                <td>${payment.payment_method}</td>
+                                <td>${new Date(payment.created_at).toLocaleDateString()}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else {
+                    paymentsTable.querySelector('tbody').innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 30px; color: #666;">No payments recorded Yet. Use the form above to record payments.</td></tr>';
+                }
+                
+                // Update payment table
+                const paymentTable = document.getElementById('paymentTable');
+                if (paymentTable && this.students.length > 0) {
+                    const tbody = paymentTable.querySelector('tbody');
+                    tbody.innerHTML = this.students.map(student => {
+                        const studentPayments = this.payments.filter(p => p.student_id === student.id);
+                        const totalPaid = studentPayments.reduce((sum, p) => sum + p.amount, 0);
+                        const remaining = Math.max(0, this.requiredPayment - totalPaid);
+                        const status = totalPaid >= this.requiredPayment ? 'fully_paid' : (totalPaid > 0 ? 'partially_paid' : 'not_paid');
+                        
+                        return `
+                            <tr>
+                                <td>
+                                    <div style="font-weight: 600;">${student.name}</div>
+                                    <div style="font-size: 0.85rem; color: #666;">${student.reg_number}</div>
+                                    <div style="font-size: 0.85rem; color: #666;">${student.father_name} & ${student.mother_name}</div>
+                                </td>
+                                <td>${student.class}</td>
+                                <td>${student.parent_phone_number}</td>
+                                <td><strong>${this.requiredPayment.toLocaleString()}</strong> RWF</td>
+                                <td style="color: #28a745; font-weight: 600;">${totalPaid.toLocaleString()} RWF</td>
+                                <td style="color: ${remaining <= 0 ? '#28a745' : '#dc3545'}; font-weight: 600;">${remaining.toLocaleString()} RWF</td>
+                                <td>
+                                    <span class="badge badge-${status === 'fully_paid' ? 'success' : (status === 'partially_paid' ? 'warning' : 'danger')}">
+                                        ${status === 'fully_paid' ? 'Fully Paid' : (status === 'partially_paid' ? 'Partially Paid' : 'Not Paid')}
+                                    </span>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else {
+                    paymentTable.querySelector('tbody').innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 30px; color: #666;">No student data available. Register students first to view payment status.</td></tr>';
+                }
+            }
+        }
+        
+        // Initialize system
+        document.addEventListener('DOMContentLoaded', function() {
+            window.studentSystem = new StudentPaymentSystem();
+            console.log('Student Payment Management System initialized without PHP requirement');
+            
+            // Add test student if no students exist
+            if (window.studentSystem.students.length === 0) {
+                const testStudent = {
+                    id: Date.now(),
+                    reg_number: 'TEST001',
+                    name: 'Test Student',
+                    class: 'S1',
+                    father_name: 'Test Father',
+                    mother_name: 'Test Mother',
+                    parent_phone_number: '0788123456',
+                    status: 'active',
+                    created_at: new Date().toISOString()
+                };
+                
+                window.studentSystem.students.push(testStudent);
+                window.studentSystem.saveData();
+                window.studentSystem.updateTables();
+                window.studentSystem.updateStudentDropdown();
+                
+                console.log('Test student added for demonstration:', testStudent);
+                alert('Test student added: Test Student (TEST001) - S1');
+            }
+            
+            // Clear any existing data for fresh start
+            if (confirm('Clear all existing data and start fresh?')) {
+                localStorage.removeItem('students');
+                localStorage.removeItem('payments');
+                console.log('All data cleared - starting fresh');
+                alert('Data cleared. System ready for fresh start!');
+            }
+        });
+    </script>
+</body>
+</html>
