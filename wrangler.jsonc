@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "student-payment-management-system233",
+  "compatibility_date": "2026-04-21",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "student payment management system"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
